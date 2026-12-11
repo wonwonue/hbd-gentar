@@ -31,7 +31,6 @@ body {
     text-align: center;
     max-width: 400px;
     width: 100%;
-    animation: munculKartu 0.2s ease;
 }
 .badge {
     display: inline-block;
@@ -69,18 +68,12 @@ body {
     max-width: 430px;
     width: 100%;
     text-align: center;
-    animation: munculKartu 0.2s ease;
 }
 .foto-wrapper {
     position: relative;
     width: 185px;
     height: 185px;
     margin: 0 auto 18px auto;
-    opacity: 0;
-    transform: scale(0);
-}
-.foto-wrapper.muncul {
-    animation: popUpFoto 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 .piringan-foto {
     width: 100%;
@@ -110,11 +103,7 @@ h1 {
     line-height: 1.4;
     margin-bottom: 16px;
     text-shadow: 2px 2px #FFFFFF;
-    opacity: 0;
-    transform: translateY(15px);
-    transition: all 0.2s ease;
 }
-h1.tampil { opacity: 1; transform: translateY(0); }
 .pesan-box {
     background: #212121;
     border: 4px solid #373737;
@@ -128,6 +117,7 @@ h1.tampil { opacity: 1; transform: translateY(0); }
     margin-bottom: 18px;
 }
 .warning {
+    display: none;
     background: #AA0000;
     color: #FFFF55;
     border: 3px solid #000000;
@@ -138,11 +128,7 @@ h1.tampil { opacity: 1; transform: translateY(0); }
     padding: 12px;
     margin-bottom: 18px;
     text-shadow: 2px 2px #000000;
-    opacity: 0;
-    transform: scale(0.8);
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.warning.tampil { opacity: 1; transform: scale(1); }
 .btn {
     background: #5D9B3A;
     color: #FFFFFF;
@@ -155,14 +141,13 @@ h1.tampil { opacity: 1; transform: translateY(0); }
     cursor: pointer;
     text-shadow: 2px 2px #264714;
     width: 100%;
-    transition: background 0.15s;
 }
-.btn:hover { background: #68B342; }
 .btn:active {
     box-shadow: inset -3px -3px 0px #8BD15C, inset 3px 3px 0px #35631D;
     transform: translateY(2px);
 }
 #kejutan {
+    display: none;
     margin-top: 15px;
     padding: 12px;
     background: #1B3B14;
@@ -170,17 +155,6 @@ h1.tampil { opacity: 1; transform: translateY(0); }
     color: #FFFF55;
     font-size: 20px;
     line-height: 1.3;
-    display: none;
-    animation: munculKartu 0.25s ease;
-}
-@keyframes munculKartu {
-    from { opacity: 0; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1); }
-}
-@keyframes popUpFoto {
-    0% { opacity: 0; transform: scale(0); }
-    75% { opacity: 1; transform: scale(1.1); }
-    100% { opacity: 1; transform: scale(1); }
 }
 @keyframes muterKaset {
     from { transform: rotate(0deg); }
@@ -195,7 +169,7 @@ h1.tampil { opacity: 1; transform: translateY(0); }
         <div class="badge">Pesan sikrit</div>
         <h2>hmzzz ada sesuatu buat gentar</h2>
         <p>gedein yaa volume HP nya sebelum buka pesan ini wkwk.</p>
-        <button class="btn" onclick="bukaKartu()">Buka Pesan Sekarang</button>
+        <button class="btn" id="tombol-buka" onclick="bukaKartu()">Buka Pesan Sekarang</button>
     </div>
 
     <div id="kartu-utama">
@@ -210,48 +184,37 @@ h1.tampil { opacity: 1; transform: translateY(0); }
         <div id="kejutan">notes: ganti americano jadi air ximpul ajalah wkwk</div>
     </div>
 
-    <script src="https://jsdelivr.net"></script>
     <script>
-        const teksUcapan = "semoga nasimu selalu hangat,\nsemoga ice cream mu selalu dingin wkwk,\nsemoga lampu merah selalu hijau saat melintas,\ndan semoga kmu dikelilingi orang-orang yang baik.";
-        let indeks = 0;
+        var teksUcapan = "semoga nasimu selalu hangat,\nsemoga ice cream mu selalu dingin wkwk,\nsemoga lampu merah selalu hijau saat melintas,\ndan semoga kmu dikelilingi orang-orang yang baik.";
+        var indeks = 0;
 
         function bukaKartu() {
-            document.getElementById('layar-awal').style.display = 'none';
-            document.getElementById('kartu-utama').style.display = 'block';
+            document.getElementById("layar-awal").style.display = "none";
+            document.getElementById("kartu-utama").style.display = "block";
 
-            const lagu = document.getElementById('musikUltah');
-            if (lagu) { lagu.play().catch(function() {}); }
+            var lagu = document.getElementById("musikUltah");
+            if (lagu) {
+                lagu.play().catch(function() {});
+            }
 
-            setTimeout(function() {
-                document.getElementById('wadah-foto').classList.add('muncul');
-                if (typeof confetti === 'function') {
-                    confetti({ particleCount: 100, spread: 70, origin: { y: 0.55 } });
-                }
-            }, 50);
-
-            setTimeout(function() {
-                document.getElementById('judul-hbd').classList.add('tampil');
-                ketikTeks();
-            }, 150);
+            ketikTeks();
         }
 
         function ketikTeks() {
-            const wadah = document.getElementById('teks-ketik');
+            var wadah = document.getElementById("teks-ketik");
             if (indeks < teksUcapan.length) {
-                wadah.innerHTML += (teksUcapan.charAt(indeks) === '\n') ? '<br>' : teksUcapan.charAt(indeks);
+                var huruf = teksUcapan.charAt(indeks);
+                wadah.innerHTML += (huruf === "\n") ? "<br>" : huruf;
                 indeks++;
                 setTimeout(ketikTeks, 18);
             } else {
-                document.getElementById('kotak-americano').classList.add('tampil');
-                document.getElementById('btn-akhir').style.display = 'block';
+                document.getElementById("kotak-americano").style.display = "block";
+                document.getElementById("btn-akhir").style.display = "block";
             }
         }
 
         function tampilkanKejutan() {
-            document.getElementById('kejutan').style.display = 'block';
-            if (typeof confetti === 'function') {
-                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-            }
+            document.getElementById("kejutan").style.display = "block";
         }
     </script>
 </body>
